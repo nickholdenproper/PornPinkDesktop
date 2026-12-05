@@ -1,12 +1,12 @@
 ﻿# PornPink Desktop
 
-PornPink Desktop is a Windows app for recording live cam streams, organizing your local collection, editing clips, and publishing recordings/profiles to **EroticFlix**.
+PornPink Desktop is a Windows app for recording live cam streams and building a local video collection from multiple sex cam platforms.
 
-> This repository contains the **ready-to-run Windows build** (no Python required). It does **not** include the app source/build scripts.
+> This repository contains the **ready-to-run Windows build** (no Python required). It does **not** include source/build scripts.
 
 ## Download & Run
 
-1. Download this repo (Code -> Download ZIP) or clone it.
+1. Download this repo (**Code -> Download ZIP**) or clone it.
 2. Open the folder and run **`PornPink.exe`**.
 3. On first run Windows SmartScreen may warn about an unsigned app — choose *More info* -> *Run anyway* (only if you trust this build).
 
@@ -14,37 +14,33 @@ PornPink Desktop is a Windows app for recording live cam streams, organizing you
 
 ## Features
 
-### Recording
-- Record live streams from supported cam sites: **Chaturbate, Stripchat, CamSoda, Cam4, LiveJasmin, SinParty**.
-- One-click record from a model URL/name; resolves the live stream and captures via bundled `ffmpeg`/`yt-dlp`.
-- Live watcher/worker mode for monitoring and auto-recording.
-- Session handling for sites that require it.
+### Multi-platform recording
+- Record live streams from multiple sex cam platforms: **Chaturbate, Stripchat, CamSoda, Cam4, LiveJasmin, SinParty**.
+- Start a recording from a model URL or name; PornPink resolves the live stream and captures it using the bundled `ffmpeg`/`yt-dlp`.
+- Reliable capture workflow built for long-running live sessions.
 
-### Library & Collection
-- Local recordings library with metadata (model, site, duration, size, date).
-- Browse, search, and manage your collection.
-- Snapshots/frames and thumbnails for recordings.
-- Duplicate/size-aware management and safe-delete options.
+### Stripchat connect & auto-record
+- Download/connect your Stripchat connection directly in the app.
+- Get notified when your favorite models come online.
+- Auto-record your favorite models when they go live, so you never miss a show.
 
-### Editor & Tagging
-- Built-in clip editor (trim/cut) powered by ffmpeg.
-- Frame tagging and video metadata tools.
-- Auto/assisted tagging helpers for organizing content.
+### Live monitoring
+- Live watcher mode to monitor models and trigger recordings automatically.
+- Manage which models to follow and keep an eye on who is online.
 
-### Publishing (EroticFlix)
-- Publish finished recordings to the EroticFlix catalog (metadata + video hosting links).
-- Create/update model profiles, avatars, thumbnails, and gallery snapshots.
-- Upload pipeline supports configured hosts (e.g. Doodstream/Mixdrop) and posts to the EroticFlix recorder API.
-- Telegram gallery/post helpers (when configured).
+### Local library & organization
+- Local recordings library with model/site/time/size details.
+- Browse, search, and manage your collected videos.
+- Snapshots/thumbnails for recordings.
 
-### Desktop Agent / Automation
-- Built-in node agent that can register with an EroticFlix control plane, heartbeat/telemetry, and run remote jobs (record/sync/post, etc.).
-- Configurable node identity/token via the app or environment (`PORNPINK_NODE_*`).
-- Local data stored under `%LOCALAPPDATA%\PornPink Desktop\`.
+### Built-in editing & tagging
+- Trim/cut clips with the built-in editor (powered by ffmpeg).
+- Frame tagging and video metadata tools to keep your collection organized.
 
-### Updates & UX
-- Standalone packaged desktop app (PyInstaller) with Windows tray/desktop shell.
-- In-app/self-update support via the EroticFlix update manifest (`update.json`).
+### Desktop app
+- Standalone packaged Windows desktop app (no Python install).
+- Runs from a local folder with bundled tools.
+- Stores app data locally under `%LOCALAPPDATA%\PornPink Desktop\`.
 
 ## Folder Layout
 
@@ -52,18 +48,9 @@ PornPink Desktop is a Windows app for recording live cam streams, organizing you
 - `_internal/` — bundled runtime dependencies
 - `tools/` — bundled `ffmpeg` / `ffprobe` / `yt-dlp`
 - `pornpink/launcher.py` — launcher used by the packaged app
-- `update.json` — update manifest (version + download URL)
-
-## Configuration / Data
-
-PornPink stores its config and data locally (not in this folder):
-
-- `%LOCALAPPDATA%\PornPink Desktop\node.json` — node/agent settings
-- `%LOCALAPPDATA%\PornPink Desktop\publish.json` — publish/site credentials (protected)
-
-Keep your tokens/keys private. Do not commit personal config or recordings.
+- `update.json` — update manifest
 
 ## Notes
 
-- Use only for content you have the rights/permission to record and publish, and comply with each site's terms and applicable laws.
-- This repo ships binaries via **Git LFS** (`.gitattributes`). If you clone, make sure Git LFS is installed (`git lfs install`).
+- Record only content you have the rights/permission to record, and follow each platform's terms and applicable laws.
+- This repo ships binaries via **Git LFS** (`.gitattributes`). If you clone, install Git LFS first (`git lfs install`).
