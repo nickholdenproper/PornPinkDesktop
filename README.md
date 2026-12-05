@@ -2,6 +2,8 @@
 
 PornPink Desktop is a Windows app for recording live cam streams and building a local video collection from multiple sex cam platforms.
 
+![PornPink Desktop](eav.jpg)
+
 > This repository contains the **ready-to-run Windows build** (no Python required). It does **not** include source/build scripts.
 
 ## Download & Run
